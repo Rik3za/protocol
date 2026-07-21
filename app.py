@@ -36,11 +36,14 @@ def test_socket_timeout():
         return
 
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.settimeout(100)  # Set a timeout of 5 seconds
+    # Set a timeout of 100 seconds
     try:
         host = socket.gethostbyname(url)
         s.connect((host, 80))
         print("Connection successful")
+        print("default socket timeout:", s.gettimeout())
+        s.settimeout(100) 
+        print("Current timeout:", s.gettimeout())
     except socket.timeout:
         print("Connection timed out")
     except socket.gaierror as e:
